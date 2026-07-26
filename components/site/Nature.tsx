@@ -10,10 +10,15 @@ import { useEffect, useRef } from "react";
 export function MeadowDivider({
   from = "transparent",
   to = "#F9F5EC",
+  bladeColor = "#56724F",
   flip = false,
 }: {
   from?: string;
   to?: string;
+  /* Kleur van de grashalmen boven de golf. Standaard donkergroen, wat
+     goed contrasteert tegen crème/lichtgroene achtergronden — geef een
+     lichtere kleur mee als "from" zelf al donkergroen is. */
+  bladeColor?: string;
   flip?: boolean;
 }) {
   const blades = Array.from({ length: 26 }, (_, i) => {
@@ -60,7 +65,7 @@ export function MeadowDivider({
               d={`M0 0 Q ${b.key % 2 ? 3 : -3} ${-b.h / 2} ${
                 b.key % 2 ? 2 : -2
               } ${-b.h}`}
-              stroke="#56724F"
+              stroke={bladeColor}
               strokeWidth="2.2"
               strokeLinecap="round"
               fill="none"

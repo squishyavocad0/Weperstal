@@ -15,6 +15,12 @@ export default function StorySlider({ stories }: { stories: Story[] }) {
     <div className="relative">
       <div
         ref={track}
+        style={{
+          maskImage:
+            "linear-gradient(to right, transparent, black 24px, black calc(100% - 56px), transparent)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent, black 24px, black calc(100% - 56px), transparent)",
+        }}
         className="hide-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 pb-4 pt-2"
       >
         {stories.map((s) => (

@@ -23,10 +23,13 @@ function meadowColorFor(pathname: string): string {
 export default function Footer() {
   const pathname = usePathname();
   const from = meadowColorFor(pathname ?? "/");
+  // Op donkergroene achtergrond (homepage) vallen donkergroene grassprieten
+  // weg; daar gebruiken we een lichte tint zodat ze zichtbaar blijven.
+  const bladeColor = from === FOREST ? SAGE_WHISPER : undefined;
 
   return (
     <footer className="mt-auto">
-      <MeadowDivider from={from} to="#3E5439" />
+      <MeadowDivider from={from} to="#3E5439" bladeColor={bladeColor} />
       <div className="bg-forest-deep text-cream">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3 md:px-8">
           <div>
