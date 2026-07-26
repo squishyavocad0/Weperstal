@@ -1,12 +1,29 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { HoofMark } from "./Header";
 import { MeadowDivider } from "./Nature";
-import { useMeadowColor } from "./FooterMeadow";
+
+/* Welke achtergrondkleur staat er vlak boven de footer op deze pagina?
+   Op pad gebaseerd (synchroon bekend, geen flits bij het laden) in
+   plaats van dat elke pagina dit apart moet doorgeven. */
+const FOREST = "#56724F";
+const SAGE_WHISPER = "#E9F0E4";
+const CREAM = "#F9F5EC";
+
+function meadowColorFor(pathname: string): string {
+  if (pathname === "/") return FOREST;
+  if (pathname === "/over-ons") return SAGE_WHISPER;
+  if (/^\/activiteiten\/[^/]+$/.test(pathname)) return SAGE_WHISPER;
+  if (/^\/verhalen\/[^/]+$/.test(pathname)) return SAGE_WHISPER;
+  return CREAM;
+}
 
 export default function Footer() {
-  const from = useMeadowColor();
+  const pathname = usePathname();
+  const from = meadowColorFor(pathname ?? "/");
+
   return (
     <footer className="mt-auto">
       <MeadowDivider from={from} to="#3E5439" />
