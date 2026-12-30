@@ -6,3 +6,18 @@ node_modules
 .claude/
 .vercel
 .env*
+
+# macOS en mogelijke geheimen
+.env.*
+!.env.example
+*.pem
+*.pem.txt
+*.p12
+*.pfx
+*.key
+*.p8
+GoogleService-Info.plist
+credentials*
+node_modules/
+DerivedData/
+.next/
